@@ -1,0 +1,51 @@
+@host = http://localhost:5198
+
+### Get all appointments
+GET {{host}}/api/appointments
+
+### Get filtered appointments
+GET {{host}}/api/appointments?status=Scheduled&patientLastName=Kowalska
+
+### Get appointment by id
+GET {{host}}/api/appointments/1
+
+### Get missing appointment (404)
+GET {{host}}/api/appointments/999999
+
+### Create appointment (201)
+POST {{host}}/api/appointments
+Content-Type: application/json
+
+{
+  "idPatient": 1,
+  "idDoctor": 2,
+  "appointmentDate": "2026-05-20T10:30:00Z",
+  "reason": "Control visit"
+}
+
+### Create appointment in the past (400)
+POST {{host}}/api/appointments
+Content-Type: application/json
+
+{
+  "idPatient": 1,
+  "idDoctor": 1,
+  "appointmentDate": "2020-01-01T08:00:00Z",
+  "reason": "Past date test"
+}
+
+### Update appointment (200)
+PUT {{host}}/api/appointments/1
+Content-Type: application/json
+
+{
+  "idPatient": 1,
+  "idDoctor": 1,
+  "appointmentDate": "2026-05-22T12:00:00Z",
+  "status": "Scheduled",
+  "reason": "Rescheduled cardiology consultation",
+  "internalNotes": "Patient asked for a later hour."
+}
+
+### Delete appointment (204)
+DELETE {{host}}/api/appointments/2
